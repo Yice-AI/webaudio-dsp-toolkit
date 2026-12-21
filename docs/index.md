@@ -21,4 +21,4 @@ for (let frame = 0; frame < frameCount; frame += 1) {
 
 No network request is required for analysis. A caller owns the input buffer and receives a new typed array or a small result object. WAV encoding writes only the RIFF header and `data` chunk, so a decoder can process the output without metadata side effects.
 
-The package API and browser benchmark use the same concepts. See the individual pages for formulas, numerical bounds, and implementation examples.
+The package API and browser benchmark use the same concepts. See the individual pages for formulas, numerical bounds, and implementation examples, or verify behavior interactively in the zero-upload browser implementations for [zero-crossing WAV audio cutting](https://songcanary.com/audio-cutter) and [autocorrelation BPM and musical key detection](https://songcanary.com/bpm-and-key-finder) on SongCanary.

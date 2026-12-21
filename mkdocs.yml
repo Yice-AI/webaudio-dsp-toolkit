@@ -1,7 +1,8 @@
 site_name: SongCanary Audio DSP Notes
 site_description: Technical notes for browser-side PCM analysis and clean WAV containers.
-site_url: https://songcanary.com/audio-cutter
-repo_name: songcanary-oss-ecosystem
+site_url: https://webaudio-dsp-toolkit.readthedocs.io/en/latest/
+repo_url: https://github.com/Yice-AI/webaudio-dsp-toolkit
+repo_name: Yice-AI/webaudio-dsp-toolkit
 copyright: MIT licensed technical documentation
 nav:
   - Overview: index.md
