@@ -1,0 +1,10 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+const source = await readFile(new URL('../src/index.ts', import.meta.url), 'utf8');
+let js = source.replace(/export interface WavPcm \{[\s\S]*?\}\n\n/, '');
+js = js.replace(/: (Float32Array|number\[\]|number|string|16 \| 24|ArrayBuffer|WavPcm|\{[^}]+\})/g, '');
+js = js.replace(/ as const/g, '').replace(/ as 16 \| 24/g, '');
+js = js.replace(/export interface/g, 'interface');
+await mkdir(new URL('../dist/', import.meta.url), { recursive: true });
+await writeFile(new URL('../dist/index.js', import.meta.url), js);
+await writeFile(new URL('../dist/index.cjs', import.meta.url), js.replace(/export function (\w+)/g, 'function $1').replace(/export const (\w+)/g, 'const $1') + '\nmodule.exports = { trimZeroCrossing, detectBpmAndKey, normalizeLoudness, applyFiveBandEq, encodeWavPcm, decodeWavPcm };\n');
+await writeFile(new URL('../dist/index.d.ts', import.meta.url), `export interface WavPcm { samples: Float32Array; sampleRate: number; channels: number; bitDepth: 16 | 24 }\nexport declare function trimZeroCrossing(samples: Float32Array, start?: number, end?: number, searchRadius?: number): Float32Array;\nexport declare function detectBpmAndKey(samples: Float32Array, sampleRate: number): { bpm: number; key: string; confidence: number };\nexport declare function normalizeLoudness(samples: Float32Array, targetDb?: number, fadeSamples?: number): Float32Array;\nexport declare function applyFiveBandEq(samples: Float32Array, sampleRate: number, gainsDb?: number[]): Float32Array;\nexport declare function encodeWavPcm(samples: Float32Array, sampleRate: number, channels?: number, bitDepth?: 16 | 24): ArrayBuffer;\nexport declare function decodeWavPcm(buffer: ArrayBuffer): WavPcm;\n`);

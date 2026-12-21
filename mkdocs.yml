@@ -1,0 +1,20 @@
+site_name: SongCanary Audio DSP Notes
+site_description: Technical notes for browser-side PCM analysis and clean WAV containers.
+site_url: https://songcanary.com/audio-cutter
+repo_name: songcanary-oss-ecosystem
+copyright: MIT licensed technical documentation
+nav:
+  - Overview: index.md
+  - Zero-crossing trim: zero-crossing-trim.md
+  - BPM and key DSP: bpm-key-dsp.md
+  - Clean WAV containers: clean-wav-containers.md
+theme:
+  name: readthedocs
+  features:
+    - navigation.sections
+    - content.code.copy
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
